@@ -47,9 +47,9 @@ pipeline{
                         ssh deploy-server '
                             cd /var/lib/jenkins/workspace/ExampleCiCD
 
-                            npm install
+                            /var/lib/jenkins/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation/NodeJS_22/bin/npm install
 
-                            pm2 start ecosystem.config.cjs || pm2 restart ecosystem.config.cjs
+                            /var/lib/jenkins/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation/NodeJS_22/bin/pm2 start ecosystem.config.cjs || /var/lib/jenkins/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation/NodeJS_22/bin/pm2 restart ecosystem.config.cjs
                         '
                     """
                 }
