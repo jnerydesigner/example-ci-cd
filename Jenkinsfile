@@ -28,6 +28,14 @@ pipeline{
                 }
             }
         }
+
+         stage('Pm2 Deploy'){
+            steps{
+                script{
+                    sh 'pm2 start ecosystem.config.cjs || pm2 restart ecosystem.config.cjs'
+                }
+            }
+        }
     }
     post{
         always{
