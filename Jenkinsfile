@@ -29,10 +29,29 @@ pipeline{
             }
         }
 
-         stage('Pm2 Deploy'){
+        stage('Configurar ambiente') {
+            steps {
+                script {
+                    sh 'echo $PATH' // Verifica o PATH
+                    sh 'which node' // Verifica o caminho do node
+                    sh 'which pm2' // Verifica o caminho do pm2
+                    sh 'which npm' // Verifica o caminho do pm2
+                }
+            }
+        }
+
+        stage('Pm2 Deploy'){
             steps{
                 script{
-                    sh 'pm2 start ecosystem.config.cjs || pm2 restart ecosystem.config.cjs'
+                    sh """
+                        ssh deploy-server '
+                            cd /var/lib/jenkins/workspace/ExampleCiCD
+
+                            npm install
+
+                            pm2 start ecosystem.config.cjs || pm2 restart ecosystem.config.cjs
+                        '
+                    """
                 }
             }
         }
