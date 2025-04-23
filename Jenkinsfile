@@ -12,6 +12,14 @@ pipeline{
                 }
             }
         }
+
+        stage('Instalar as Dependencias'){
+            steps{
+                script{
+                    sh 'npm install'
+                }
+            }
+        }
     }
     post{
         always{
