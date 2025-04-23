@@ -1,6 +1,6 @@
 pipeline{
     agent{
-        label "node"
+        label any
     }
     tools {
         nodejs 'NodeJS_22'
