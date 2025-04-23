@@ -20,6 +20,14 @@ pipeline{
                 }
             }
         }
+
+        stage('Build da Aplicação'){
+            steps{
+                script{
+                    sh 'npm run build'
+                }
+            }
+        }
     }
     post{
         always{
